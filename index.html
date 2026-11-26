@@ -1,0 +1,1139 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" style="scroll-behavior:smooth;">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>G. Studio Portfolio</title>
+
+<!-- Tailwind CDN - Using JIT CDN with custom config injected below -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          obsidian: '#050606',
+          forest: '#0D1E18',
+          paper: '#EAE6DF',
+          accent: '#F21D44',
+          crimson: '#F21D44',
+          muted: '#7A7A7A',
+          verified: '#5E8041',
+        },
+        fontFamily: {
+          plusjakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+          cormorant: ['"Cormorant Garamond"', 'serif'],
+          jetbrains: ['"JetBrains Mono"', 'monospace'],
+        },
+      },
+    },
+    corePlugins: {
+      preflight: true,
+    },
+  }
+</script>
+
+<!-- Fonts preload -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@700;800&family=Cormorant+Garamond&display=swap" as="style" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Plus+Jakarta+Sans:wght@700;800&family=Cormorant+Garamond&display=swap" rel="stylesheet" />
+
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background-color: #050606; /* obsidian */
+    color: white;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050606;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: #F21D44;
+    border-radius: 5px;
+    border: 3px solid #050606;
+  }
+
+  .hairline-border {
+    border: 1px solid rgba(255,255,255,0.45);
+    box-sizing: border-box;
+  }
+
+  #enter-btn {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 800;
+    background: transparent;
+    border: 2px solid white;
+    padding: 0.75rem 2.25rem;
+    cursor: pointer;
+    color: white;
+    text-transform: uppercase;
+    font-size: 1.125rem;
+    letter-spacing: 0.08em;
+    border-radius: 0.25rem;
+    transition:
+      background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #enter-btn:hover,
+  #enter-btn:focus {
+    background-color: #F21D44;
+    color: #050606;
+    box-shadow: 0 0 12px 2px #F21D44;
+  }
+  #enter-btn:focus {
+    outline-offset: 3px;
+    outline: 3px solid #F21D44;
+  }
+
+  #scroll-hint {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    margin-top: 0.5rem;
+    color: rgba(255,255,255,0.45);
+    user-select: none;
+  }
+
+  #frontpage-headline {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 800;
+    font-size: 5.5rem;
+    line-height: 1.1;
+    user-select: none;
+  }
+
+  #frontpage-subtitle {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: white;
+    text-transform: none;
+    user-select: none;
+  }
+
+  #frontpage-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    gap: 1.25rem;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 10;
+    user-select: none;
+  }
+
+  #reflection-floor {
+    position: absolute;
+    bottom: 0;
+    width: 100vw;
+    height: 15vh;
+    background: linear-gradient(to top, rgba(5,6,6,0.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .accent-crimson {
+    color: #F21D44;
+  }
+
+  #entrance-curtain {
+    position: fixed;
+    inset: 0;
+    background: #050606;
+    z-index: 9999;
+    overflow: hidden;
+  }
+
+  #prism-canvas-container {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    max-width: 60vw;
+    max-height: 60vh;
+    cursor: grab;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #prism-canvas-container:active {
+    cursor: grabbing;
+  }
+
+  @media (max-width: 768px) {
+    #frontpage-headline {
+      font-size: 3.75rem;
+    }
+    #frontpage-subtitle {
+      font-size: 1.25rem;
+    }
+    #prism-canvas-container {
+      width: 220px;
+      height: 220px;
+      max-width: 80vw;
+      max-height: 40vh;
+    }
+  }
+  @media (max-width: 420px) {
+    #frontpage-headline {
+      font-size: 2.75rem;
+    }
+    #frontpage-subtitle {
+      font-size: 1rem;
+    }
+    #prism-canvas-container {
+      width: 160px;
+      height: 160px;
+      max-width: 90vw;
+      max-height: 30vh;
+    }
+  }
+
+  #enter-btn:focus-visible {
+    outline: 2px solid #F21D44;
+    outline-offset: 3px;
+  }
+
+  /* The Man Behind Crimson Section styles */
+  #the-man-behind {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #C20E0E 0%, #4A0202 100%);
+    overflow: hidden;
+  }
+  #crimson-portrait-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.95;
+    filter: grayscale(50%) contrast(1.1) brightness(1.1);
+    will-change: transform;
+  }
+  #the-man-behind .hairline-border {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+  }
+  #the-man-behind #the-man-behind-title {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: white;
+    text-align: center;
+    margin-bottom: 3rem;
+    cursor: pointer;
+    position: relative;
+  }
+  #the-man-behind #the-man-behind-title span {
+    position: relative;
+    z-index: 10;
+  }
+  #the-man-behind #the-man-behind-title::after {
+    content: '↗';
+    margin-left: 0.5rem;
+    font-size: 1.2rem;
+  }
+  #the-man-behind #the-man-behind-title:hover::before,
+  #the-man-behind #the-man-behind-title:focus::before {
+    content: '';
+    position: absolute;
+    bottom: -0.2rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #F21D44;
+    animation: underlineGrow 0.4s forwards;
+  }
+  @keyframes underlineGrow {
+    0% {
+      width: 0;
+      left: 50%;
+      right: 50%;
+    }
+    100% {
+      width: 100%;
+      left: 0;
+      right: 0;
+    }
+  }
+  #the-man-behind #sliced-g-studio {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 800;
+    font-size: clamp(7rem, 15vw, 10.5rem);
+    white-space: nowrap;
+    color: white;
+    text-align: left;
+    user-select: none;
+    border-bottom: 1px solid rgba(255,255,255,0.45);
+    padding-bottom: 0.25rem;
+    position: relative;
+    max-width: 95vw;
+  }
+  #the-man-behind #gstudio-badge {
+    position: absolute;
+    top: -1.25rem;
+    right: -4.25rem;
+    background-color: #F21D44;
+    color: white;
+    width: auto;
+    padding: 0 0.5rem;
+    border-radius: 0.15rem;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  #the-man-behind #live-clock,
+  #the-man-behind #book-call-pill {
+    position: absolute;
+    top: 1.25rem;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+  }
+  #live-clock {
+    right: 6rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+  }
+  #book-call-pill {
+    right: 1.25rem;
+    font-size: 0.85rem;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.25rem 0.75rem;
+    cursor: pointer;
+    border-radius: 0.25rem;
+    transition: 0.3s;
+  }
+  #book-call-pill:hover, #book-call-pill:focus {
+    border-color: #F21D44;
+    color: #F21D44;
+    outline: none;
+  }
+
+  /* Founder Info Modal styles */
+  #founder-info-modal {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, #7A7A7A 0%, #181818 100%);
+    color: white;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    display: none;
+    z-index: 50;
+    outline: none;
+  }
+  #founder-info-modal.active {
+    display: block;
+  }
+  #founder-info-modal .hairline-border {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,0.45);
+    pointer-events: none;
+  }
+  #founder-info-back-btn {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: white;
+    user-select: none;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  #founder-info-back-btn:hover,
+  #founder-info-back-btn:focus {
+    border-color: #F21D44;
+    color: #F21D44;
+    outline: none;
+  }
+  #pose-sequence-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  #pose-sequence-container img {
+    max-height: 100%;
+    max-width: 100%;
+    user-select: none;
+    position: absolute;
+    right: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    object-fit: contain;
+  }
+  #pose-sequence-container img.active {
+    opacity: 1;
+  }
+  #founder-story-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    max-width: 760px;
+    height: 100%;
+    padding: 3rem 4rem;
+    background: linear-gradient(to right, rgba(10,10,10,0.72) 0%, transparent 70%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  #founder-story-container.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  #founder-story-container h2 {
+    font-weight: 800;
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  #founder-story-container h2 span {
+    color: #F21D44;
+  }
+  #founder-story-container p {
+    margin-bottom: 1rem;
+  }
+  #founder-story-container ul {
+    display: flex;
+    gap: 3rem;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+  #founder-story-container button {
+    background-color: #F21D44;
+    color: #050606;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s;
+  }
+  #founder-story-container button:hover,
+  #founder-story-container button:focus {
+    background-color: #d31c41;
+    outline: none;
+  }
+  #founder-info-controls {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 2rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem;
+    cursor: pointer;
+    color: white;
+    user-select: none;
+  }
+  #founder-info-controls:focus,
+  #founder-info-controls:hover {
+    color: #F21D44;
+    outline: none;
+  }
+
+  /* Floating dock nav */
+  #floating-dock {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    display: flex;
+    gap: 1.5rem;
+    padding: 0.75rem 2rem;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    color: white;
+    z-index: 10000;
+    user-select: none;
+  }
+  #floating-dock a {
+    color: inherit;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    transition: color 0.3s;
+  }
+  #floating-dock a:hover,
+  #floating-dock a:focus {
+    color: #F21D44;
+    outline: none;
+  }
+
+  /* Accessibility outlines */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #F21D44;
+    outline-offset: 3px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    #founder-story-container {
+      width: 100%;
+      padding: 2rem;
+      background: linear-gradient(to top, rgba(10,10,10,0.😎 0%, transparent 100%);
+    }
+    #founder-story-container h2 {
+      font-size: 3rem;
+    }
+  }
+  @media (max-width: 420px) {
+    #founder-story-container {
+      padding: 1rem;
+      justify-content: flex-start;
+      margin-top: 1rem;
+      height: auto;
+      position: relative;
+      background: #0a0a0a;
+    }
+  }
+</style>
+
+<!-- Three.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+
+<body class="bg-obsidian text-white min-h-screen w-full overflow-x-hidden">
+
+<!-- Entrance Curtain -->
+<section id="entrance-curtain" aria-label="Entrance to G. Studio portfolio" role="region">
+  <div id="frontpage-container" class="text-center" tabindex="0" aria-live="polite" aria-atomic="true" aria-relevant="all">
+    <h1 id="frontpage-headline" aria-level="1" role="heading">G. Studio</h1>
+    <p id="frontpage-subtitle" aria-level="2" role="heading" class="mt-2 font-plusjakarta font-bold tracking-tight">
+      create yourself.
+      <!-- 
+      Uncomment ONE ONLY and delete the other subtitles to switch:
+      Craft what stays.
+      Built to be felt.
+      -->
+    </p>
+
+    <button id="enter-btn" type="button" aria-label="Enter G Studio portfolio" role="button" tabindex="0">ENTER</button>
+    <div id="scroll-hint" aria-hidden="true">or scroll ↓</div>
+  </div>
+
+  <!-- 3D Prism canvas container -->
+  <div id="prism-canvas-container" aria-hidden="true" aria-label="Interactive 3D G prism"></div>
+
+  <!-- Reflective floor -->
+  <div id="reflection-floor" aria-hidden="true"></div>
+</section>
+
+<main id="main-portfolio" class="relative bg-paper min-h-screen w-full p-6 md:p-12 overflow-x-hidden" tabindex="-1" aria-label="Main portfolio content" hidden>
+
+  <!-- Topic 2: The Man Behind Crimson Section -->
+  <section id="the-man-behind" class="relative w-full min-h-screen bg-obsidian overflow-hidden hairline-border" aria-labelledby="the-man-behind-title" tabindex="0">
+    <!-- Full bleed crimson portrait background with film grain -->
+    <div id="crimson-portrait-bg" aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-[#C20E0E] to-[#4A0202] bg-cover bg-center opacity-95"
+      style="background-image: url('./crimson.png'); filter: grayscale(50%) contrast(1.1) brightness(1.1); will-change: transform;">
+      <!-- fallback solid color if image missing -->
+    </div>
+    <div class="absolute inset-0 pointer-events-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22><filter id=%22a%22 x=%220%22 y=%220%22 width=%22100%25%22 height=%22100%25%22><feTurbulence baseFrequency=%220.025%22 numOctaves=%222%22 result=%22turbulence%22/><feDiffuseLighting surfaceScale=%221.2%22 lighting-color=%22white%22><feDistantLight azimuth=%2223%22 elevation=%2280%22/></feDiffuseLighting></filter><rect width=%22100%22 height=%22100%22 filter=%22url(%23a)%22 opacity=%220.06%22/></svg>')]"></div>
+
+    <!-- Hairline border frame -->
+    <div class="absolute inset-0 pointer-events-none hairline-border"></div>
+
+    <!-- Content wrapper: heading + sliced text -->
+    <div class="relative z-10 max-w-screen-xl mx-auto flex flex-col justify-center items-center min-h-screen px-6 md:px-12">
+
+      <!-- Clickable heading "The man behind" -->
+      <button id="the-man-behind-title" type="button"
+        aria-label="View the man behind G Studio founder page"
+        class="font-plusjakarta font-bold text-white text-2xl md:text-4xl mb-12 whitespace-nowrap relative group focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 select-none"
+        tabindex="0"
+        >
+        The man behind
+        <!-- underline hairline reveal -->
+        <span class="absolute left-0 bottom-0 h-[2px] w-0 bg-crimson transition-all duration-400 group-hover:w-full group-focus:w-full"></span>
+        <span aria-hidden="true" class="ml-2 inline-block transform translate-y-[2px] text-lg">&rarr;</span>
+      </button>
+
+      <!-- Giant sliced text "G. STUDIO (10)" -->
+      <div
+        aria-hidden="true"
+        id="sliced-g-studio"
+        class="mt-auto w-full overflow-hidden text-left whitespace-nowrap font-plusjakarta font-extrabold text-[7.2rem] md:text-[10.5rem] leading-[0.9] text-white select-none relative"
+        style="max-width: 95vw;"
+      >
+        <div class="relative inline-block">
+          <span class="block"
+            style="border-bottom: 1px solid rgba(255,255,255,0.45); padding-bottom: 8px;">
+            G. STUDIO
+          </span>
+          <!-- Red badge (10) -->
+          <span
+            id="gstudio-badge"
+            class="absolute -top-6 -right-16 bg-crimson text-white text-xs md:text-sm font-jetbrains font-semibold uppercase rounded-sm px-2 py-0.5 select-none tracking-widest"
+          >
+            (10)
+          </span>
+        </div>
+      </div>
+
+      <!-- Micro details top-right clock and "Book a call" pill -->
+      <div class="absolute top-6 right-6 flex items-center space-x-3 text-xs md:text-sm font-jetbrains text-white/75 select-none">
+        <time id="live-clock" datetime="" aria-live="polite" aria-atomic="true" class="tracking-widest"></time>
+        <button id="book-call-pill" class="border border-white/30 rounded px-3 py-0.5 hover:border-crimson hover:text-crimson transition focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2">
+          Book a call
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Topic 3: Full-Screen Founder Info Page -->
+  <section id="founder-info-modal" class="fixed inset-0 bg-[radial-gradient(ellipse_at_center,_#7A7A7A_0%,_#181818_100%)] hidden z-50 text-white font-plusjakarta" role="dialog" aria-modal="true" aria-labelledby="founder-info-title" tabindex="-1">
+
+    <!-- Inner hairline border frame -->
+    <div class="absolute inset-0 hairline-border pointer-events-none"></div>
+
+    <!-- Navigation back button top-left -->
+    <button id="founder-info-back-btn" class="absolute top-6 left-6 bg-transparent border border-white/40 rounded px-3 py-1 text-sm cursor-pointer hover:border-crimson hover:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 select-none" aria-label="Back to G Studio main page">
+      ← Back to G. Studio
+    </button>
+
+    <!-- Animated shutter pose container -->
+    <div id="pose-sequence-container" class="absolute inset-0 flex justify-end items-center overflow-hidden" aria-label="Founder portrait pose sequence">
+      <!-- Silhouette portrait images loaded dynamically -->
+    </div>
+
+    <!-- Static pose 4 overlay content region (revealed after 10s) -->
+    <article id="founder-story-container" class="absolute top-0 left-0 h-full w-3/5 max-w-[760px] flex flex-col justify-center px-10 py-16 bg-gradient-to-r from-[rgba(10,10,10,0.72)] to-transparent opacity-0 pointer-events-none transition-opacity duration-600 ease-[cubic-bezier(0.16,1,0.3,1)]" tabindex="0">
+      <h2 id="founder-info-title" class="font-plusjakarta font-extrabold text-6xl mb-6 select-text">GEOFF G. <span class="inline-block text-crimson">(PH)</span></h2>
+      <p class="font-jetbrains uppercase text-xs tracking-widest mb-4 select-text">GEOFF G. • FOUNDER &amp; PRODUCT BUILDER • LOS BAÑOS, PH</p>
+      <p class="font-cormorant text-xl md:text-2xl font-semibold mb-4 select-text">I design and build interactive web apps that make people feel something—and make businesses money.</p>
+      <p class="font-plusjakarta text-sm leading-relaxed mb-6 select-text max-w-lg">
+        Solo UI/UX designer &amp; front-end builder behind <strong>G. Studio</strong>. From civic transparency (<em>Winner, Top 1 &amp; Best Innovation — Inaugural Los Baños Legislative Awards</em>) to global contractor SaaS, culinary margin studios, and direct-booking hospitality—every product ships mobile-first (390px), laptop-calibrated (1440px), and live in <strong>3–5 days</strong>.
+      </p>
+      <ul class="flex space-x-8 font-jetbrains text-xs font-semibold uppercase tracking-wide mb-10 select-text">
+        <li><span class="text-crimson">AWARD:</span> Top 1 Civic Innovation</li>
+        <li><span class="text-crimson">SPEED:</span> 3–5 Day Launch</li>
+        <li><span class="text-crimson">STANDARD:</span> Zero Templates</li>
+      </ul>
+      <button id="book-launch-btn" class="inline-block bg-crimson text-obsidian font-plusjakarta font-bold uppercase py-3 px-8 rounded tracking-widest cursor-pointer hover:bg-[#e11c3b] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-crimson select-none" aria-label="Book a 3 to 5 day launch">
+        Book a 3–5 Day Launch →
+      </button>
+    </article>
+
+    <!-- Bottom controls: Skip/Replay -->
+    <div id="founder-info-controls" class="absolute bottom-6 right-8 text-white font-jetbrains text-xs select-none cursor-pointer user-select-none" tabindex="0" role="button" aria-label="Toggle pose sequence play or skip to story">
+      <span id="skip-replay-btn" class="focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 hover:text-crimson">
+        Skip to Story →
+      </span>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="bg-obsidian text-white text-center py-8 text-sm font-jetbrains">
+  Founded by Geoff G. &bull; &copy; 2026
+</footer>
+
+<nav id="floating-dock" aria-label="Primary site navigation"
+  class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-black bg-opacity-60 backdrop-blur-sm rounded-xl flex space-x-6 px-6 py-3 z-50 shadow-md font-plusjakarta text-white text-sm select-none">
+  <a href="#frontpage-container" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">G.</a>
+  <a href="#main-portfolio" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Work</a>
+  <a href="#archive-filter" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Archive</a>
+  <a href="#roi-chart" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Maths</a>
+  <a href="#the-man-behind" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Behind</a>
+  <a href="#scope-builder" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Book →</a>
+</nav>
+
+<script>
+  document.body.style.overflow = 'hidden';
+
+  const entranceCurtain = document.getElementById('entrance-curtain');
+  const enterBtn = document.getElementById('enter-btn');
+
+  let entered = false;
+  function enterPortfolio() {
+    if (entered) return;
+    entered = true;
+    entranceCurtain.animate(
+      [
+        { transform: 'translateY(0)', opacity: 1 },
+        { transform: 'translateY(-100%)', opacity: 0 }
+      ],
+      {
+        duration: 1200,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        fill: 'forwards',
+      }
+    );
+    setTimeout(() => {
+      entranceCurtain.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      document.getElementById('main-portfolio').hidden = false;
+      document.getElementById('main-portfolio').focus();
+    }, 1100);
+  }
+
+  enterBtn.addEventListener('click', enterPortfolio);
+
+  window.addEventListener('wheel', (e) => {
+    if (e.deltaY > 25) enterPortfolio();
+  }, { passive: true });
+
+  window.addEventListener('touchstart', (e) => {
+    let startY = e.touches[0].clientY;
+    let touchId = e.touches[0].identifier;
+    function onTouchMove(ev) {
+      for (const touch of ev.changedTouches) {
+        if (touch.identifier === touchId) {
+          const diff = touch.clientY - startY;
+          if (diff > 40) enterPortfolio();
+          window.removeEventListener('touchmove', onTouchMove);
+          break;
+        }
+      }
+    }
+    window.addEventListener('touchmove', onTouchMove, { passive: true });
+  }, { passive: true });
+</script>
+
+<script>
+  (() => {
+    const container = document.getElementById('prism-canvas-container');
+    if (!container) return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0, 0, 5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setClearColor(0x000000, 0);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    container.appendChild(renderer.domElement);
+
+    window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    });
+
+    const obsidianMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0x050606,
+      metalness: 0.8,
+      roughness: 0.4,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.25,
+      sheen: 0.3,
+      sheenColor: new THREE.Color('#220000'),
+      transparent: false,
+      reflectivity: 0.8,
+      envMapIntensity: 0.7,
+    });
+
+    const glassMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0x101214,
+      metalness: 0.5,
+      roughness: 0.1,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.1,
+      transmission: 0.7,
+      thickness: 0.5,
+      envMapIntensity: 1.0,
+      transparent: true,
+      opacity: 0.65,
+      side: THREE.DoubleSide,
+    });
+
+    const crimsonCoreMaterial = new THREE.MeshStandardMaterial({
+      color: '#F21D44',
+      emissive: new THREE.Color('#F21D44'),
+      emissiveIntensity: 0.4,
+      metalness: 0.1,
+      roughness: 0.9,
+      transparent: true,
+      opacity: 0.8,
+      side: THREE.DoubleSide,
+    });
+
+    const prismGroup = new THREE.Group();
+    const baseGeom = new THREE.BoxGeometry(1.8, 2.8, 1);
+    const baseMesh = new THREE.Mesh(baseGeom, obsidianMaterial);
+    prismGroup.add(baseMesh);
+
+    const glassGeom = new THREE.PlaneGeometry(1.6, 2.6);
+    const glassMesh = new THREE.Mesh(glassGeom, glassMaterial);
+    glassMesh.position.z = 0.51;
+    prismGroup.add(glassMesh);
+
+    const coreGeom = new THREE.CylinderGeometry(0.22, 0.22, 2.6, 64);
+    const coreMesh = new THREE.Mesh(coreGeom, crimsonCoreMaterial);
+    coreMesh.position.z = 0.01;
+    prismGroup.add(coreMesh);
+
+    const barGeom = new THREE.BoxGeometry(1.4, 0.05, 0.12);
+    for (let i = -1; i <= 1; i++) {
+      const bar = new THREE.Mesh(barGeom, obsidianMaterial);
+      bar.position.y = i * 0.85;
+      bar.position.z = 0.51;
+      prismGroup.add(bar);
+    }
+
+    scene.add(prismGroup);
+
+    const ambientLight = new THREE.AmbientLight(0x111111);
+    scene.add(ambientLight);
+
+    const rimLight1 = new THREE.SpotLight('#ffffff', 0.2);
+    rimLight1.position.set(5, 5, 5);
+    scene.add(rimLight1);
+
+    const rimLight2 = new THREE.SpotLight('#ffffff', 0.2);
+    rimLight2.position.set(-5, 5, 5);
+    scene.add(rimLight2);
+
+    const crimsonLight = new THREE.PointLight('#F21D44', 0.7, 5, 2);
+    crimsonLight.position.set(0, 0, 0);
+    scene.add(crimsonLight);
+
+    const floorGeo = new THREE.PlaneGeometry(10, 10);
+    const floorMat = new THREE.MeshPhysicalMaterial({
+      color: 0x050606,
+      metalness: 0.9,
+      roughness: 0.12,
+      clearcoat: 1,
+      clearcoatRoughness: 0.25,
+      reflectivity: 0.85,
+    });
+    const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+    floorMesh.rotation.x = -Math.PI / 2;
+    floorMesh.position.y = -1.65;
+    scene.add(floorMesh);
+
+    let isDragging = false;
+    let previousMousePosition = { x: 0, y: 0 };
+    let rotation = { x: 0, y: 0 };
+    let velocity = { x: 0, y: 0 };
+    let lastTime = null;
+    let idleAngle = 0;
+
+    function updateRimLights(cursorNormX, cursorNormY) {
+      const intensityBase = 0.2;
+      rimLight1.intensity = intensityBase + 0.4 * Math.max(0, cursorNormX);
+      rimLight2.intensity = intensityBase + 0.4 * Math.max(0, -cursorNormX);
+      rimLight1.position.set(5 * (1 + cursorNormY), 5, 5);
+      rimLight2.position.set(-5 * (1 - cursorNormY), 5, 5);
+    }
+    updateRimLights(0, 0);
+
+    function animate(time) {
+      requestAnimationFrame(animate);
+      if (!time) time = 0;
+      if (!lastTime) lastTime = time;
+      const delta = (time - lastTime) / 1000;
+      lastTime = time;
+      velocity.x *= 0.95;
+      velocity.y *= 0.95;
+      rotation.y += velocity.x * delta;
+      rotation.x += velocity.y * delta;
+      rotation.x = Math.min(Math.max(rotation.x, -Math.PI / 3), Math.PI / 3);
+      if (!isDragging) {
+        idleAngle += delta;
+        rotation.x += Math.sin(idleAngle * 0.75) * 0.003;
+        rotation.y += Math.cos(idleAngle * 0.55) * 0.002;
+      }
+      prismGroup.rotation.x = rotation.x;
+      prismGroup.rotation.y = rotation.y;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    function onPointerDown(e) {
+      isDragging = true;
+      previousMousePosition.x = e.clientX || e.touches[0].clientX;
+      previousMousePosition.y = e.clientY || e.touches[0].clientY;
+    }
+    function onPointerMove(e) {
+      if (!isDragging) return;
+      const currentX = e.clientX || e.touches[0].clientX;
+      const currentY = e.clientY || e.touches[0].clientY;
+      const deltaX = currentX - previousMousePosition.x;
+      const deltaY = currentY - previousMousePosition.y;
+      velocity.x = deltaX * 0.015;
+      velocity.y = deltaY * 0.015;
+      previousMousePosition.x = currentX;
+      previousMousePosition.y = currentY;
+      const rect = container.getBoundingClientRect();
+      const normX = ((currentX - rect.left) / rect.width) * 2 - 1;
+      const normY = 1 - ((currentY - rect.top) / rect.height) * 2;
+      updateRimLights(normX, normY);
+    }
+    function onPointerUp() {
+      isDragging = false;
+    }
+
+    container.addEventListener('pointerdown', onPointerDown, { passive: true });
+    container.addEventListener('pointermove', onPointerMove, { passive: true });
+    container.addEventListener('pointerup', onPointerUp, { passive: true });
+    container.addEventListener('pointerleave', onPointerUp, { passive: true });
+    container.addEventListener('pointermove', (e) => {
+      if (isDragging) return;
+      const rect = container.getBoundingClientRect();
+      const normX = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const normY = 1 - ((e.clientY - rect.top) / rect.height) * 2;
+      updateRimLights(normX, normY);
+    }, { passive: true });
+  })();
+</script>
+
+<script>
+  window.STUDIO_CONFIG = {
+    portraits: {
+      crimson: "./crimson.png",
+      monoPoses: [
+        "./mono-1.png",
+        "./mono-2.png",
+        "./mono-3.png",
+        "./mono-4.png"
+      ]
+    }
+  };
+</script>
+
+<script>
+  const liveClockEl = document.getElementById('live-clock');
+  function updateLiveClock() {
+    const now = new Date();
+    const options = { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Manila' };
+    const timeStr = now.toLocaleTimeString('en-US', options);
+    liveClockEl.textContent = timeStr + ' Los Baños, PH';
+    liveClockEl.setAttribute('datetime', now.toISOString());
+  }
+  updateLiveClock();
+  setInterval(updateLiveClock, 30000);
+
+  document.getElementById('book-call-pill').addEventListener('click', () => {
+    alert('Thank you for your interest! Please use the "Book a 3–5 Day Launch" button or contact via email.');
+  });
+
+  document.getElementById('the-man-behind-title').addEventListener('click', openFounderInfoModal);
+  document.getElementById('the-man-behind-title').addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openFounderInfoModal();
+    }
+  });
+
+  const founderModal = document.getElementById('founder-info-modal');
+  const poseSequenceContainer = document.getElementById('pose-sequence-container');
+  const founderStory = document.getElementById('founder-story-container');
+  const skipReplayBtn = document.getElementById('skip-replay-btn');
+  const founderBackBtn = document.getElementById('founder-info-back-btn');
+  const bookLaunchBtn = document.getElementById('book-launch-btn');
+  const portraitPoses = window.STUDIO_CONFIG?.portraits?.monoPoses || [];
+  let animationActive = true;
+
+  function createPoseImg(src, altText) {
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = altText || "Founder portrait pose";
+    img.decoding = 'async';
+    img.loading = 'lazy';
+    img.classList.add('absolute', 'top-0', 'right-0', 'max-h-full', 'max-w-full', 'object-contain', 'transition-opacity', 'duration-180');
+    img.style.opacity = '0';
+    img.onerror = () => {
+      img.style.backgroundColor = '#181818';
+      img.src = '';
+      img.alt = '';
+    };
+    return img;
+  }
+
+  poseSequenceContainer.innerHTML = '';
+  const poseImgs = portraitPoses.map((src, i) => createPoseImg(src, `Founder pose ${i + 1}`));
+  poseImgs.forEach(img => {
+    poseSequenceContainer.appendChild(img);
+  });
+
+  const shutterBlocks = {
+    leftBar: document.createElement('div'),
+    topCenter: document.createElement('div'),
+    rightBlock: document.createElement('div'),
+    fullFlash: document.createElement('div'),
+  };
+
+  Object.entries(shutterBlocks).forEach(([key, el]) => {
+    el.style.position = 'absolute';
+    el.style.backgroundColor = '#000';
+    el.style.transition = 'transform 180ms linear';
+    el.style.willChange = 'transform, opacity';
+    el.style.opacity = '0';
+    el.style.zIndex = '60';
+    poseSequenceContainer.appendChild(el);
+  });
+
+  shutterBlocks.leftBar.style.top = '0'; shutterBlocks.leftBar.style.left = '0';
+  shutterBlocks.leftBar.style.width = '25%'; shutterBlocks.leftBar.style.height = '100%';
+
+  shutterBlocks.topCenter.style.top = '0'; shutterBlocks.topCenter.style.left = '37.5%';
+  shutterBlocks.topCenter.style.width = '25%'; shutterBlocks.topCenter.style.height = '25%';
+
+  shutterBlocks.rightBlock.style.top = '0'; shutterBlocks.rightBlock.style.right = '0';
+  shutterBlocks.rightBlock.style.width = '25%'; shutterBlocks.rightBlock.style.height = '100%';
+
+  shutterBlocks.fullFlash.style.top = '0'; shutterBlocks.fullFlash.style.left = '0';
+  shutterBlocks.fullFlash.style.width = '100%'; shutterBlocks.fullFlash.style.height = '100%';
+
+  const poseTimeline = [
+    { duration: 2500, pose: 0, shutter: shutterBlocks.leftBar },
+    { duration: 2500, pose: 1, shutter: shutterBlocks.topCenter },
+    { duration: 2500, pose: 2, shutter: shutterBlocks.rightBlock },
+    { duration: 2500, pose: 3, shutter: shutterBlocks.fullFlash },
+  ];
+
+  function showPose(index) {
+    poseImgs.forEach((img,i) => {
+      img.style.opacity = (i === index) ? '1' : '0';
+      img.style.zIndex = (i === index) ? '50' : '40';
+    });
+  }
+
+  async function animateShutterBlock(block) {
+    block.style.opacity = '1';
+    block.style.transform = 'translateX(0)';
+    await new Promise(r => setTimeout(r, 180));
+    block.style.opacity = '0';
+    await new Promise(r => setTimeout(r, 80));
+  }
+
+  async function runPoseSequence() {
+    animationActive = true;
+    founderStory.style.pointerEvents = 'none';
+    founderStory.style.opacity = '0';
+    poseImgs.forEach(img => img.style.opacity = '0');
+
+    for (let i = 0; i < poseTimeline.length; i++) {
+      if (!animationActive) break;
+      const { duration, pose, shutter } = poseTimeline[i];
+      showPose(pose);
+      if (shutter) {
+        shutter.style.opacity = '0';
+        shutter.style.transform = 'translateX(-100%)';
+        shutter.style.display = 'block';
+        shutter.style.transition = 'none';
+        shutter.style.transform = 'translateX(0)';
+        shutter.style.transition = 'opacity 180ms ease, transform 180ms ease';
+      }
+      await animateShutterBlock(shutter);
+      await new Promise(r => setTimeout(r, duration - 260));
+    }
+    if(animationActive){
+      showPose(3);
+      shutterBlocks.leftBar.style.display = 'none';
+      shutterBlocks.topCenter.style.display = 'none';
+      shutterBlocks.rightBlock.style.display = 'none';
+      shutterBlocks.fullFlash.style.display = 'none';
+      founderStory.style.opacity = '1';
+      founderStory.style.pointerEvents = 'auto';
+      skipReplayBtn.textContent = 'Replay Sequence ↺';
+    }
+  }
+
+  function openFounderInfoModal() {
+    document.body.style.overflow = 'hidden';
+    founderModal.classList.add('active');
+    founderModal.focus();
+    skipReplayBtn.textContent = 'Skip to Story →';
+    runPoseSequence();
+  }
+
+  function closeFounderInfoModal() {
+    animationActive = false;
+    founderModal.classList.remove('active');
+    document.body.style.overflow = 'auto';
+    document.getElementById('the-man-behind-title').focus();
+  }
+
+  founderBackBtn.addEventListener('click', closeFounderInfoModal);
+  founderBackBtn.addEventListener('keydown', e => {
+    if(e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      closeFounderInfoModal();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && founderModal.classList.contains('active')){
+      closeFounderInfoModal();
+    }
+  });
+
+  skipReplayBtn.addEventListener('click', () => {
+    if(skipReplayBtn.textContent.includes('Replay')){
+      runPoseSequence();
+      skipReplayBtn.textContent = 'Skip to Story →';
+      founderStory.style.opacity = '0';
+      founderStory.style.pointerEvents = 'none';
+    } else {
+      animationActive = false;
+      showPose(3);
+      shutterBlocks.leftBar.style.display = 'none';
+      shutterBlocks.topCenter.style.display = 'none';
+      shutterBlocks.rightBlock.style.display = 'none';
+      shutterBlocks.fullFlash.style.display = 'none';
+      founderStory.style.opacity = '1';
+      founderStory.style.pointerEvents = 'auto';
+      skipReplayBtn.textContent = 'Replay Sequence ↺';
+    }
+  });
+
+  bookLaunchBtn.addEventListener('click', () => {
+    alert('Launching your 3–5 Day Launch Scope Builder... (placeholder)');
+    closeFounderInfoModal();
+  });
+</script>
+
+<footer class="bg-obsidian text-white text-center py-8 text-sm font-jetbrains">
+  Founded by Geoff G. &bull; &copy; 2026
+</footer>
+
+<nav id="floating-dock" aria-label="Primary site navigation"
+  class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-black bg-opacity-60 backdrop-blur-sm rounded-xl flex space-x-6 px-6 py-3 z-50 shadow-md font-plusjakarta text-white text-sm select-none">
+  <a href="#frontpage-container" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">G.</a>
+  <a href="#main-portfolio" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Work</a>
+  <a href="#archive-filter" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Archive</a>
+  <a href="#roi-chart" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Maths</a>
+  <a href="#the-man-behind" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Behind</a>
+  <a href="#scope-builder" class="hover:text-crimson focus:text-crimson focus:outline-none focus:ring-2 focus:ring-crimson focus:ring-offset-2 rounded px-2" role="link" tabindex="0">Book →</a>
+</nav>
+
+</body>
+</html>
+```
